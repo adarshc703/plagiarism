@@ -1,14 +1,27 @@
 # Research Integrity Checker
 
-GitHub Actions-only screening for research papers and literature surveys.
+GitHub Actions-based screening for research papers and literature surveys, with a public GitHub Pages submission form.
 
-## Run it
+## Public upload website
 
-1. Add your document (PDF, DOCX or TXT) to `input/submission/`.
-2. Add any papers you are authorized to use for comparison to `input/corpus/`.
-3. Open **Actions → Research Integrity Check → Run workflow**.
-4. Optionally enter a research topic for OpenAlex discovery.
-5. Download the `research-integrity-report` artifact from the completed run.
+After GitHub Pages and the Cloudflare Worker are configured, share:
+
+`https://adarshc703.github.io/plagiarism/`
+
+A friend selects a PDF and enters the upload passcode. The Worker replaces `input/submission/submission.pdf` in this repository. It does **not** start the workflow automatically.
+
+**Public repository warning:** this repository is public, so uploaded PDFs committed here can be viewed and downloaded by anyone, and remain in Git history even after a later replacement or deletion. Only accept papers that are safe to publish. Do not use this setup for confidential, unpublished, personal, or restricted papers.
+
+See [worker/README.md](worker/README.md) for the one-time Cloudflare Worker setup and secrets.
+
+## Run the check manually
+
+1. Wait for the website to confirm that the upload completed.
+2. Open **Actions → Research Integrity Check → Run workflow**.
+3. Optionally enter a research topic for OpenAlex discovery.
+4. Download the `research-integrity-report` artifact from the completed run.
+
+You can also add your own documents to `input/submission/` and comparison PDFs to `input/corpus/`.
 
 ## Checks
 
@@ -25,5 +38,4 @@ The AI-writing section reports simple text features only. It does not produce a 
 
 The workflow downloads only openly accessible PDF URLs exposed through OpenAlex. It does not bypass paywalls or publisher access controls.
 
-Use only documents you have permission to process. GitHub-hosted runners process uploaded material in GitHub's environment; keep confidential or unpublished research out unless this is acceptable to you.
-
+Use only documents you have permission to process. GitHub-hosted runners process uploaded material in GitHub's environment.
