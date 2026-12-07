@@ -1,0 +1,46 @@
+name: Research Integrity Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Research topic for OpenAlex discovery (optional)"
+        required: false
+        type: string
+        default: ""
+      max_papers:
+        description: "Maximum OpenAlex results (1-25)"
+        required: false
+        type: number
+        default: 10
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run checks
+        env:
+          RESEARCH_TOPIC: ${{ inputs.topic }}
+          MAX_PAPERS: ${{ inputs.max_papers }}
+        run: python src/main.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-integrity-report
+          path: |
+            output/
+            downloaded_papers/
+          if-no-files-found: warn
+          retention-days: 14
