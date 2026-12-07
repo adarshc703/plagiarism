@@ -1,0 +1,8 @@
+input/submission/*
+!input/submission/.gitkeep
+input/corpus/*
+!input/corpus/.gitkeep
+downloaded_papers/*
+output/*
+__pycache__/
+*.pyc
